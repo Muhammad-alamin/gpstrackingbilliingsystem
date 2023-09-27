@@ -70,7 +70,7 @@
 
           <div class="form-group">
             <label for="exampleInputEmail1">Device Description</label>
-            <input type="text" class="form-control"  placeholder="Device Description" name="description">
+            <textarea type="text" class="form-control"  placeholder="Device Description" name="description"></textarea>
           </div>
 
 

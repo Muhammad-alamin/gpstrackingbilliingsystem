@@ -29,6 +29,11 @@
                 <input type="text" id="inputName" class="form-control" placeholder="Category Name" name="name" value="{{$feature->name}}" required>
               </div>
 
+              <div class="form-group">
+                <label for="inputName">Description</label>
+                <textarea class="form-control" placeholder="description" name="description" required>{{$feature->description}}</textarea>
+              </div>
+
                 <div class="form-group">
                 <label for="inputName">Image (70x70)</label>
                 <input type="file" id="inputName" class="form-control" name="image">

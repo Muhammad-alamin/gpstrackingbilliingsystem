@@ -23,6 +23,7 @@ class FeatureController extends Controller
 
         $features = new Feature();
         $features->name = $request->name;
+        $features->description = $request->description;
 
         if ($request->hasFile('image')){
 
@@ -47,6 +48,12 @@ class FeatureController extends Controller
 
     public function feature_delete($id)
     {
+        $feature = Feature::find($id);
+
+        if ($feature->image != null && file_exists($feature->image)){
+            unlink($feature->image);
+        }
+
         $feature = Feature::find($id)->delete();
         Toastr::success('Deleted Successfully :)','Success');
         return redirect()->back();
@@ -60,33 +67,27 @@ class FeatureController extends Controller
 
     public function update_feature(Request $request,$id)
     {
-        $price = Feature::find($id);
-        $image = $request->file('image');
-        if(isset($image))
-        {
-//            make unipue name for image
-            $currentDate = Carbon::now()->toDateString();
-            $imageName  = $currentDate.'-'.uniqid().'.'.$image->getClientOriginalExtension();
+        $features = Feature::find($id);
 
-            if(!Storage::disk('public')->exists('feature'))
-            {
-                Storage::disk('public')->makeDirectory('feature');
-            }
-//            delete old post image
-            if(Storage::disk('public')->exists('feature/'.$price->image))
-            {
-                Storage::disk('public')->delete('feature/'.$price->image);
-            }
-            $moveImage = Image::make($image)->resize(70,70)->stream();
-            Storage::disk('public')->put('feature/'.$imageName,$moveImage);
+        if ($request->hasFile('image')){
 
-        } else {
-            $imageName = $price->image;
+            $path = 'assets/backend/img/features';
+            $img = $request->file('image');
+            $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
+            $img->move($path,$file_name);
+
+            if ($features->image != null && file_exists($features->image)){
+                unlink($features->image);
+            }
+
+            $features->image = $path .'/'. $file_name;
+
         }
 
-        $price->image = $imageName;
-        $price->name = $request->name;
-        $price->update();
+        $features->name = $request->name;
+        $features->description = $request->description;
+
+        $features->update();
 
         Toastr::success('Update Successfully!','Success');
         return redirect()->back();

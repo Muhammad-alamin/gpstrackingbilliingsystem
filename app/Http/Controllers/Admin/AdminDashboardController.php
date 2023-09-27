@@ -38,28 +38,28 @@ use Illuminate\Support\Facades\Session;
 class AdminDashboardController extends Controller
 {
     public function index(){
-        
+
         $user = User::find(Auth::user()->id);
         $sessionid = Session::getId();
-            
+
         if($user->login_status==0){
         $user->login_status = 1;
         $user->login_session = $sessionid;
         $user->update();
-        
-        
+
+
         $newlogin = new user_logins();
         $newlogin->user_id = Auth::user()->id;
         $newlogin->user_ip = request()->ip();
         $newlogin->login_session = $sessionid;
         $newlogin->save();
-        
+
         return redirect()->to('https://www.technotrack.com.bd/admin/first_time_login');
-        
+
         }else{
-        
+
         if($user->login_session !== $sessionid){
-            
+
             if($user->id !== 1){
                 $newlogin = new user_logins();
                 $newlogin->user_id = Auth::user()->id;
@@ -71,7 +71,7 @@ class AdminDashboardController extends Controller
                 $user->update();
             }
         }
-        
+
         $order = order::where('order_status',1)->get();
         $registered_user = AllUser::where('order_status',0)->where('demo',0)->get();
         $total_collected_amount = payment_confarmation_history::whereNotIn('user_id',[1,1])->sum('updated_amount');
@@ -100,7 +100,7 @@ class AdminDashboardController extends Controller
         return view('backend.dashboard',compact('order','notice', 'sessionid','total_monthly_bill','total_this_month','registered_user','total_collected_amount','day_by_day_payment_history','day_by_day_payment_history','day_by_day_sales_history','total_device_sale','schedule','today_collected_bill','total_due_user','total_expair_user','total_device_sale_tk'));
         }
     }
-    
+
     public function first_time_login()
     {
         return view('frontend.first_time_login');
@@ -137,10 +137,10 @@ class AdminDashboardController extends Controller
 
             $moveImage = Image::make($image)->stream();;
             Storage::disk('public')->put('home_cover/'.$imageName,$moveImage);
-            
+
             //Compress Image Code Here
             $filepath = public_path('storage/home_cover/'.$imageName);
- 
+
             try {
                 \Tinify\setKey("gblDjBX4WTNf8hYdLdqLgj96B8Nb2yQf"); // Alternatively, you can store your key in .env file.
                 $source = \Tinify\fromFile($filepath);
@@ -204,30 +204,25 @@ class AdminDashboardController extends Controller
                 'name' => ['required', 'string'],
                 'type' => ['required', 'string'],
          ]);
-        $image = $request->file('partner_image');
-        if(isset($image))
-        {
-//            make unipue name for image
-            $currentDate = Carbon::now()->toDateString();
-            $imageName  = $currentDate.'-'.uniqid().'.'.$image->getClientOriginalExtension();
-
-            if(!Storage::disk('public')->exists('partner_image'))
-            {
-                Storage::disk('public')->makeDirectory('partner_image');
-            }
-
-            $moveImage = Image::make($image)->resize(428,186)->stream();
-            Storage::disk('public')->put('partner_image/'.$imageName,$moveImage);
-
-        } else {
-            $imageName = "default.png";
-        }
-
 
         $partner_image = new partner_showcase();
         $partner_image->name = $request->name;
-        $partner_image->image = $imageName;
         $partner_image->partner_type = $request->type;
+
+        if ($request->hasFile('partner_image')){
+
+            $path = 'assets/backend/img/partners';
+            $img = $request->file('partner_image');
+            $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
+            $img->move($path,$file_name);
+
+            if ($partner_image->image != null && file_exists($partner_image->image)){
+                unlink($partner_image->image);
+            }
+
+            $partner_image->image = $path .'/'. $file_name;
+
+        }
         $partner_image->save();
 
         Toastr::success('Partner '.$request->name.' saved Successfully :)','Success');
@@ -328,34 +323,27 @@ class AdminDashboardController extends Controller
                 'name' => ['required', 'string'],
                 'feedback' => ['required', 'string'],
          ]);
-         
-        $image = $request->file('client_image');
-        
-        if(isset($image))
-        {
-//            make unipue name for image
-            $currentDate = Carbon::now()->toDateString();
-            $imageName  = $currentDate.'-'.uniqid().'.'.$image->getClientOriginalExtension();
 
-            if(!Storage::disk('public')->exists('testimonials'))
-            {
-                Storage::disk('public')->makeDirectory('testimonials');
+         $testimonial = new Testimonials();
+        $testimonial->client_name = $request->name;
+        $testimonial->client_fedback = $request->feedback;
+
+        if ($request->hasFile('client_image')){
+
+            $path = 'assets/backend/img/testimonial';
+            $img = $request->file('client_image');
+            $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
+            $img->move($path,$file_name);
+
+            if ($testimonial->client_image != null && file_exists($testimonial->client_image)){
+                unlink($testimonial->client_image);
             }
 
-            $moveImage = Image::make($image)->resize(215,215)->stream();
-            Storage::disk('public')->put('testimonials/'.$imageName,$moveImage);
+            $testimonial->client_image = $path .'/'. $file_name;
 
-        } else {
-            $imageName = "default.png";
         }
-
-        $testimonial = new Testimonials();
-        $testimonial->client_name = $request->name;
-        $testimonial->client_image = $imageName;
-        $testimonial->client_fedback = $request->feedback;
         $testimonial->save();
-        
-        
+
         Toastr::success('Testimonial added Successfully!','Success');
         return redirect()->back();
     }
@@ -364,7 +352,7 @@ class AdminDashboardController extends Controller
         $testimonial = Testimonials::find($id);
         $testimonial->status = 0;
         $testimonial->update();
-        
+
         Toastr::success('Testimonial Deactivated Successfully!','Success');
         return redirect()->back();
     }
@@ -373,7 +361,7 @@ class AdminDashboardController extends Controller
         $testimonial = Testimonials::find($id);
         $testimonial->status = 1;
         $testimonial->update();
-        
+
         Toastr::success('Testimonial Activated Successfully!','Success');
         return redirect()->back();
     }
@@ -381,7 +369,7 @@ class AdminDashboardController extends Controller
     {
         $testimonial = Testimonials::find($id);
         $testimonial->delete();
-        
+
         Toastr::success('Testimonial Deleted Successfully!','Success');
         return redirect()->back();
     }
@@ -395,33 +383,26 @@ class AdminDashboardController extends Controller
         $request->validate([
                 'name' => ['required', 'string'],
          ]);
-         
-        $image = $request->file('image');
-        
-        if(isset($image))
-        {
-//            make unipue name for image
-            $currentDate = Carbon::now()->toDateString();
-            $imageName  = $currentDate.'-'.uniqid().'.'.$image->getClientOriginalExtension();
 
-            if(!Storage::disk('public')->exists('coverages'))
-            {
-                Storage::disk('public')->makeDirectory('coverages');
+         $coverage = new Coverages();
+         $coverage->name = $request->name;
+
+        if ($request->hasFile('image')){
+
+            $path = 'assets/backend/img/coverage';
+            $img = $request->file('image');
+            $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
+            $img->move($path,$file_name);
+
+            if ($coverage->image != null && file_exists($coverage->image)){
+                unlink($coverage->image);
             }
 
-            $moveImage = Image::make($image)->stream();
-            Storage::disk('public')->put('coverages/'.$imageName,$moveImage);
+            $coverage->image = $path .'/'. $file_name;
 
-        } else {
-            $imageName = "default.png";
         }
-
-        $coverage = new Coverages();
-        $coverage->name = $request->name;
-        $coverage->image = $imageName;
         $coverage->save();
-        
-        
+
         Toastr::success('Coverage added Successfully!','Success');
         return redirect()->back();
     }
@@ -444,7 +425,7 @@ class AdminDashboardController extends Controller
         $single_message->delete();
 
         $messages = website_message::orderBy('status','desc')->get();
-        
+
         Toastr::success('Message deleted Successfully!','Success');
         return view('backend.website_message', compact('messages'))->with('message', 'Message deleted Successfully!');
     }
@@ -461,7 +442,7 @@ class AdminDashboardController extends Controller
 
 
         Toastr::success('Reply to '.$email->name.' sent Successfully!','Success');
-        return redirect()->back();        
+        return redirect()->back();
     }
 
 
@@ -530,29 +511,26 @@ class AdminDashboardController extends Controller
 
     public function add_services_save(Request $request)
     {
-        $image = $request->file('image');
-        if(isset($image))
-        {
-//            make unipue name for image
-            $currentDate = Carbon::now()->toDateString();
-            $imageName  = $currentDate.'-'.uniqid().'.'.$image->getClientOriginalExtension();
 
-            if(!Storage::disk('public')->exists('service'))
-            {
-                Storage::disk('public')->makeDirectory('service');
-            }
-
-            $moveImage = Image::make($image)->resize(640,460)->stream();;
-            Storage::disk('public')->put('service/'.$imageName,$moveImage);
-
-        } else {
-            $imageName = "default.png";
-        }
 
         $service = new service();
-        $service->image = $imageName;
         $service->title = $request->title;
         $service->description = $request->description;
+
+        if ($request->hasFile('image')){
+
+            $path = 'assets/backend/img/services';
+            $img = $request->file('image');
+            $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
+            $img->move($path,$file_name);
+
+            if ($service->image != null && file_exists($service->image)){
+                unlink($service->image);
+            }
+
+            $service->image = $path .'/'. $file_name;
+
+        }
         $service->save();
 
         Toastr::success('save Successfully :)','Success');
@@ -563,12 +541,12 @@ class AdminDashboardController extends Controller
 
     public function service_delete($id)
     {
-        $home = service::findOrfail($id);
-         if (Storage::disk('public')->exists('service/'.$home->image))
-        {
-            Storage::disk('public')->delete('service/'.$home->image);
+        $services = service::find($id);
+
+        if ($services->image != null && file_exists($services->image)){
+            unlink($services->image);
         }
-        $home->delete();
+        $services->delete();
 
         Toastr::success('Successfully Deleted :)','Success');
         return redirect()->back();
@@ -767,7 +745,7 @@ public function sub_admins_approve($id)
 public function subAdminEdit($id)
 {
     $subadmin = User::find($id);
-    
+
     return view('backend.sub_admin_edit', compact('subadmin'));
 }
 public function subAdminUpdate(Request $request, $id)
@@ -779,20 +757,20 @@ public function subAdminUpdate(Request $request, $id)
         'email' => ['required', 'string'],
         'adminRole' => 'required',
     ]);
-    
+
         $subadmin->name = $request->name;
         $subadmin->email = $request->email;
         $subadmin->phone = $request->phone;
         $subadmin->password = Hash::make($request->password);
         $subadmin->type = $request->adminRole;
         $subadmin->update();
-        
+
         $curl = curl_init();
         curl_setopt_array($curl, array( CURLOPT_RETURNTRANSFER => 1, CURLOPT_URL => 'http://api.greenweb.com.bd/api.php?token=26a7280482e3d86e5ceb1ae5ffacd67d&to='.$request->phone.'&message='. rawurlencode('Hello '.$request->name.'! You now have admin privilege. Your credentials are Phone:'.$request->phone.' and Password: '.$request->password.'. Please use this cridentials only to login.
         TechnoTrack Admin').'', CURLOPT_USERAGENT => 'Sample cURL Request' ));
         $resp = curl_exec($curl);
         curl_close($curl);
-        
+
         Toastr::success('Admin information updated Successfully!)','Success');
         return redirect()->back();
 }
@@ -809,7 +787,7 @@ public function addNewAdmin(Request $request)
         'adminRole' => 'required',
         'password' => 'required',
     ]);
-    
+
     $newadmin = new User();
     $newadmin->name = $request->name;
     $newadmin->phone = $request->phone;
@@ -818,22 +796,22 @@ public function addNewAdmin(Request $request)
     $newadmin->password = Hash::make($request->password);
     $newadmin->type = $request->adminRole;
     $newadmin->save();
-    
+
         $curl = curl_init();
         curl_setopt_array($curl, array( CURLOPT_RETURNTRANSFER => 1, CURLOPT_URL => 'http://api.greenweb.com.bd/api.php?token=26a7280482e3d86e5ceb1ae5ffacd67d&to='.$request->phone.'&message='. rawurlencode('Hello '.$request->name.'! You now have admin privilege. Your credential are Phone: '.$request->phone.' and Password: '.$request->password.'
         TechnoTrack Admin').'', CURLOPT_USERAGENT => 'Sample cURL Request' ));
         $resp = curl_exec($curl);
         curl_close($curl);
-    
+
     Toastr::success('New admin added Successfully!)','Success');
     return redirect()->back();
-    
+
 }
 
 public function userLogins()
 {
     $logins = user_logins::whereNotIn('user_id',[1,2])->orderBy('id','desc')->get();
-    
+
     return view('backend.user_logins', compact('logins'));
 }
 public function notice()
@@ -851,13 +829,13 @@ public function postNotice(Request $request)
         'notice' => ['required', 'string'],
         'adminRole' => ['required', 'string'],
     ]);
-    
+
     $notice = new Notices();
     $notice->created_by = Auth::user()->id;
     $notice->notice = $request->notice;
     $notice->notice_for = $request->adminRole;
     $notice->save();
-    
+
     Toastr::success('Notice posted successfully !)','Success');
     return redirect()->to('https://www.technotrack.com.bd/admin/notices');
 }
@@ -867,7 +845,7 @@ public function updateNotice($id)
     $notice->completed = 1;
     $notice->updated_by = Auth::user()->id;
     $notice->update();
-    
+
     Toastr::success('Notice updated successfully !)','Success');
     return redirect()->back();
 }
@@ -877,7 +855,7 @@ public function deleteNotice($id)
     $notice->updated_by = Auth::user()->id;
     $notice->status = 1;
     $notice->update();
-    
+
     Toastr::success('Notice deleted successfully !)','Success');
     return redirect()->back();
 }

@@ -21,33 +21,26 @@ class TrackingDeviceController extends Controller
 
     public function tracking_device_save(Request $request)
     {
-        $image = $request->file('image');
-        if(isset($image))
-        {
-//          make unipue name for image
-            $currentDate = Carbon::now()->toDateString();
-            $imageName  = $currentDate.'-'.uniqid().'.'.$image->getClientOriginalExtension();
-
-            if(!Storage::disk('public')->exists('tracking_device'))
-            {
-                Storage::disk('public')->makeDirectory('tracking_device');
-            }
-
-            $moveImage = Image::make($image)->resize(286,180)->stream();
-            Storage::disk('public')->put('tracking_device/'.$imageName,$moveImage);
-
-        } else {
-            $imageName = "default.png";
-        }
-
 
         $device = new TrackingDevice();
         $device->device_name = $request->name;
-        $device->image = $imageName;
         $device->description = $request->description;
+
+        if ($request->hasFile('image')){
+
+            $path = 'assets/backend/img/trackingDevices';
+            $img = $request->file('image');
+            $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
+            $img->move($path,$file_name);
+
+            if ($device->image != null && file_exists($device->image)){
+                unlink($device->image);
+            }
+
+            $device->image = $path .'/'. $file_name;
+
+        }
         $device->save();
-
-
         Toastr::success('save Successfully :)','Success');
         return redirect()->back();
 
@@ -59,12 +52,13 @@ class TrackingDeviceController extends Controller
 
     public function tracking_device_delete($id)
     {
-        $home = TrackingDevice::findOrfail($id);
-         if (Storage::disk('public')->exists('tracking_device/'.$home->image))
-        {
-            Storage::disk('public')->delete('tracking_device/'.$home->image);
+        $device = TrackingDevice::find($id);
+
+        if ($device->image != null && file_exists($device->image)){
+            unlink($device->image);
         }
-        $home->delete();
+
+        $device->delete();
         Toastr::success('Successfully Deleted :)','Success');
         return redirect()->back();
     }

@@ -27,7 +27,13 @@
             <div class="card-body">
               <div class="form-group">
                 <label for="inputName">Feature Name</label>
-                <input type="text" id="inputName" class="form-control" placeholder="Category Name" name="name" required>
+                <input id="inputName" class="form-control" placeholder="Category Name" name="name" required>
+              </div>
+
+
+              <div class="form-group">
+                <label for="inputName">Description</label>
+                <textarea class="form-control" placeholder="description" name="description" required></textarea>
               </div>
 
                <div class="form-group">

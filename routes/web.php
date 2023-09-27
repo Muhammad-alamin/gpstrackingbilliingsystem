@@ -36,6 +36,8 @@ Route::get('price_list','HomeController2@price_list')->name('price_list');
 Route::get('demo','HomeController2@demo')->name('demo');
 Route::post('demo_add','HomeController2@demo_add')->name('demo_add');
 Route::get('new','HomePageController@index')->name('new');
+Route::get('about_us', 'HomeController2@about_us')->name('about_us');
+
 //bill_pay
 Route::get('Pay_bill','HomeController2@Pay_bill')->name('Pay_bill');
 //Route::post('bill_payment/{id}','HomeController2@billPayment')->name('how_to_pay');

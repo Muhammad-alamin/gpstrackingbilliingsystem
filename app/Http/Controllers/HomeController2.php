@@ -51,7 +51,7 @@ class HomeController2 extends Controller
     public function contact()
     {
         $contact = Contact_info::all();
-        return view('frontend.contact',compact('contact'));
+        return view('new_frontend.contact_us',compact('contact'));
     }
     public function new()
     {
@@ -92,9 +92,14 @@ class HomeController2 extends Controller
         return view('frontend.blank');
     }
 
+    public function about_us()
+    {
+        return view('new_frontend.about_us');
+    }
+
     public function user_registration()
     {
-        return view('frontend.registration');
+        return view('new_frontend.signup');
     }
 
     public function user_registration_store(Request $request)
@@ -146,7 +151,7 @@ class HomeController2 extends Controller
 
     public function user_login()
     {
-        return view('frontend.user_login');
+        return view('new_frontend.signin');
     }
     public function appLogin()
     {
@@ -267,7 +272,7 @@ class HomeController2 extends Controller
     public function price_list()
     {
         $price = Price_categaroy::all();
-        return view('frontend.price_list',compact('price'));
+        return view('new_frontend.pricing_plan',compact('price'));
     }
 
     public function post_complain(Request $request){
@@ -279,14 +284,14 @@ class HomeController2 extends Controller
     {
         $feature = Feature::latest()->get();
         $faq = Faq::take(6)->inRandomOrder()->get();
-        return view('frontend.feature',compact('feature','faq'));
+        return view('new_frontend.features',compact('feature','faq'));
     }
 
     public function our_devices()
     {
         $device = TrackingDevice::latest()->get();
         $feature = Feature::latest()->get();
-        return view('frontend.devices',compact('device','feature'));
+        return view('new_frontend.devices',compact('device','feature'));
     }
 
     public function map()

@@ -20,7 +20,7 @@
                         <div class="footer_widgets get_in_touch_foo light_color">
                             <div class="get_intouch_inrfo">
                                 <div class="foo_cont_inner">
-                                    @php($contact = \App\Contact_info::all())
+                                @php($contact = \App\Contact_info::all())
                                 @if(count($contact) > 0)
                                 @php($contact_data = \App\Contact_info::all()->first())
 

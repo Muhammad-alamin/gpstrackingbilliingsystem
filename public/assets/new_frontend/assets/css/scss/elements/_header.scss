@@ -343,13 +343,13 @@
                          font-weight: 600;
                          color: var(--menu-color);
                          font-family: var(--creote-family-one);
-                         transition: 0.5s ease-in-out;
-                         -ms-transition: 0.5s ease-in-out;
-                        -moz-transition: 0.5s ease-in-out;
-                        -o-transition: 0.5s ease-in-out;
-                         &:hover{
-                             color:var(--menu-active-color);
-                         }
+                        //  transition: 0.5s ease-in-out;
+                        //  -ms-transition: 0.5s ease-in-out;
+                        // -moz-transition: 0.5s ease-in-out;
+                        // -o-transition: 0.5s ease-in-out;
+                        //  &:hover{
+                        //      color:var(--menu-active-color);
+                        //  }
                      }
                      &:last-child{
                          margin-right: 0px;

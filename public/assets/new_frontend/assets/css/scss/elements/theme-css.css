@@ -24059,7 +24059,7 @@ form .wpcf7-response-output {
   z-index: 10;
 }
 .choose_box.type_two .icon_box img {
-  width: 50px;
+  /* width: 50px; */
 }
 .choose_box.type_two .icon_box span.icon {
   position: relative;
@@ -28123,7 +28123,7 @@ select {
   top: 0;
   bottom: 0;
   right: 0;
-  background: linear-gradient(88deg, var(--primary-color-two) 42%, rgba(0, 0, 0, 0.09) 298%);
+  /* background: linear-gradient(88deg, var(--primary-color-two) 42%, rgba(0, 0, 0, 0.09) 298%); */
   z-index: 1;
 }
 .whole_login_content .register_login {
@@ -28137,7 +28137,7 @@ select {
   position: absolute;
   right: 0;
   top: 0;
-  width: 100%;
+  width: 70%;
   height: 100%;
 }
 .whole_login_content .register_login .simpleParallax img {
@@ -28150,7 +28150,7 @@ select {
   position: relative;
   z-index: 11;
   max-width: 500px;
-  margin: 50px 0px;
+  /* margin: 50px 0px; */
   padding: 100px 50px 90px;
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 0px 10px 10px 0px;

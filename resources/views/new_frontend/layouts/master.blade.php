@@ -36,11 +36,11 @@
                 <i class="icon-shopping-cart"></i>
             </div> --}}
             <!----preloader----->
-            {{-- <div class="preloader-wrap">
+            <div class="preloader-wrap">
                 <div class="preloader"style="background-color: white; background-image:url({{ asset('assets/new_frontend/assets/images/gpsloader2.gif') }})">
                 </div>
                 <div class="overlay"></div>
-            </div> --}}
+            </div>
             <!----preloader end----->
             @include('new_frontend.layouts._topNav')
             <!--===============PAGE CONTENT==============-->
@@ -90,36 +90,36 @@
              <div class="col-lg-5 col-md-12 form_inner">
                 <div class="form_content">
 
-
-                      <form class="contact-form" method="post" action="sendemail.php">
+                      <form class="contact-form" method="post" action="{{ route('contact_us') }}">
+                        @csrf
                          <p>
                             <label> Your name<br />
-                              <input type="text" name="name" value="" size="40"   aria-required="true" aria-invalid="false" placeholder="Enter Your Name" />
+                              <input type="text" name="name" value="" size="40"   aria-required="true" aria-invalid="false" placeholder="You name Sir?" />
                               <br />
                                <i class="fa fa-user"></i><br />
                             </label>
                          </p>
+                         <p>
+                            <label> Phone Number<br />
+                              <input type="number" name="phone" pattern=".{11,11}" value="" size="40"   aria-required="true" aria-invalid="false" placeholder="May we have your phone number sir?" required="" />
+                              <br />
+                               <i class="fa fa-phone"></i><br />
+                            </label>
+                         </p>
                          <p><label> Your email<br />
-                             <input type="email" name="email" value="" size="40" aria-required="true" aria-invalid="false"  placeholder="Enter Your Email" />
+                             <input type="email" name="email" value="" size="40" aria-required="true" aria-invalid="false"  placeholder="Enter your email" required="" />
                              <br />
                             <i class="fa fa-envelope"></i><br />
                             </label>
                          </p>
                          <p>
-                            <label> Subject<br />
-                              <input type="text" name="subject" value="" size="40" aria-required="true" aria-invalid="false"  placeholder="Enter Your Subject" />
-                              <br />
-                               <i class="fa fa-folder"></i><br />
-                            </label>
-                         </p>
-                         <p>
-                            <label> Your message (optional)<br />
-                               <textarea name="message"  cols="40" rows="10" class="wpcf7-form-control wpcf7-textarea"  aria-invalid="false" placeholder="Enter Your Message"></textarea>
+                            <label> Your message<br />
+                               <textarea name="message"  cols="40" rows="10" class="wpcf7-form-control wpcf7-textarea"  aria-invalid="false" placeholder="How may we help you sir?" required=""></textarea>
                                <br />
                                <i class="fa fa-comments"></i><br />
                             </label>
                          </p>
-                         <p><input type="submit" value="Submit" /></p>
+                         <p><button type="submit" value="Submit" >Submit</button></p>
 
                       </form>
 
@@ -128,52 +128,50 @@
              <div class="col-lg-7 col-md-12 about_company_inner">
                 <div class="abt_content">
                    <div class="logo">
-                      <img src="assets/images/logo-default.png" alt="img" class="company_logo_modal">
+                      <img src="{{asset('assets/frontend/images/techno/TechnoLogo.png')}}" alt="TechnoTrack" class="company_logo_modal">
                    </div>
                    <div class="text">
-                      <p> The great explorer of the truth, the master-builder of human happiness no one rejects
-                         dislikes avoids pleasure itself because it is pleasure but because know who do not those
-                         how to pursue pleasures rationally encounter consequences that are extremely painful
-                         desires to obtain.</p>
-                      <a href="#">Read More</a>
+                      <p> At Techno Track, our vision is simple yet powerful: to create a world where vehicle tracking is seamless, reliable, and accessible to all. We believe that through innovative technology and unwavering commitment to our clients, we can transform the way people interact with their vehicles, making their journeys safer, more efficient, and ultimately, more enjoyable.</p>
+                      <a href="javascript:void(0)">Read More</a>
                    </div>
                    <div class="post_contet_modal">
-                      <h2> Latest News</h2>
+                      <h2> Our Services</h2>
                       <div class="post_enable">
                          <div class="modal_post_grid">
-                            <a href="blog-single.html">
-                               <img width="852" height="812" src="assets/images/blog/blog-image-9.jpg"
+                            <a href="javascript:void(0)">
+                               <img width="852" height="812" src="{{ asset('assets/new_frontend/assets/images/cng.webp') }}"
                                   class="main_img wp-post-image" alt="img" />
                             </a>
                          </div>
                          <div class="modal_post_grid">
-                            <a href="blog-single.html">
-                               <img width="852" height="812" src="assets/images/blog/blog-image-8.jpg"
+                            <a href="javascript:void(0)">
+                               <img width="852" height="812" src="{{ asset('assets/new_frontend/assets/images/aboutcar.webp') }}"
                                   class="main_img wp-post-image" alt="img" />
                             </a>
                          </div>
                          <div class="modal_post_grid">
-                            <a href="blog-single.html">
-                               <img width="852" height="812" src="assets/images/blog/blog-image-7.jpg"
+                            <a href="javascript:void(0)">
+                               <img width="852" height="812" src="{{ asset('assets/new_frontend/assets/images/pickup.webp') }}"
                                   class="main_img wp-post-image" alt="img" />
                             </a>
                          </div>
                          <div class="modal_post_grid">
-                            <a href="blog-single.html">
-                               <img width="852" height="812" src="assets/images/blog/blog-image-6.jpg"
+                            <a href="javascript:void(0)">
+                               <img width="852" height="812" src="{{ asset('assets/new_frontend/assets/images/r15.webp') }}"
                                   class="main_img wp-post-image" alt="img" />
                             </a>
                          </div>
                          <div class="modal_post_grid">
-                            <a href="blog-single.html">
-                               <img width="852" height="812" src="assets/images/blog/blog-image-5.jpg"
+                            <a href="javascript:void(0)">
+                               <img width="852" height="812" src="{{ asset('assets/new_frontend/assets/images/aboutbus.webp') }}"
                                   class="main_img wp-post-image" alt="img" />
                             </a>
                          </div>
                       </div>
                    </div>
                    <div class="copright">
-                      © 2023 Creote. All Rights Reserved.
+                    &copy; <script>document.write(new Date().getFullYear());</script> <a href="{{url('/')}}">TechnoTrack.</a> All Rights
+                    Reserved.
                    </div>
                 </div>
              </div>

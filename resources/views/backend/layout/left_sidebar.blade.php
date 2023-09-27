@@ -383,7 +383,7 @@
 
             </ul>
           </li>
-          
+
             <li class="nav-item has-treeview {{Request::is('admin/price_list*')?'menu-open': ''}}">
             <a href="#" class="nav-link {{Request::is('admin/price_list*')?'active': ''}}">
               <i class="nav-icon fas fa-wallet"></i>

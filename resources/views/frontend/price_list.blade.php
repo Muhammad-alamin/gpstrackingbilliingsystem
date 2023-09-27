@@ -12,7 +12,7 @@
 						<h6 class="sub-title">Price List</h6>
 						<h3 class="hny-title">Our <span>Packages</span></h3>
 					</div>
-                    
+
 					<div class="row w3l-pricing-grids mt-lg-0 mt-4">
 					    @foreach($price as $key=>$data)
 						<div class="price-main-hny-16">

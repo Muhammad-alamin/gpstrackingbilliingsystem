@@ -73,7 +73,8 @@
 						<div class="map col-lg-6 pl-lg-5">
 							<iframe
 								src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCsYCzALgQI48K_I_Zwsg8mqxunNejTY0c&q=place_id:EiVLYWxseWFucHVyIE1haW4gUmQsIERoYWthLCBCYW5nbGFkZXNoIi4qLAoUChIJCdIPKb_AVTcR7CmQ192DGMkSFAoSCYFrAoewuFU3EcIEWd27Y6WP&key=AIzaSyBTT_u2HcERrbpkHiHndrfSnteAul0FQrU"
-								frameborder="0" allowfullscreen=""></iframe>
+								frameborder="0" allowfullscreen="">
+                            </iframe>
 						</div>
 					</div>
 				</div>
