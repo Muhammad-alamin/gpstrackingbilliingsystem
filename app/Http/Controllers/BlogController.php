@@ -23,20 +23,20 @@ class BlogController extends Controller
         $users = AllUser::all();
         return view('frontend.blog',compact('posts','users'));
     }
-    
+
     public function singlePost($id)
     {
         $post_count = Blog_post::count();
         $post = Blog_post::find($id);
         $author = User::where('id',$post->created_by)->first();
         $cmnt = Blog_comment::where('post_id',$id)->where('status',1)->orderBy('id','desc')->get();
-        return view('frontend.blog_post',compact('post','author','post_count','cmnt'));
+        return view('new_frontend.blog_post',compact('post','author','post_count','cmnt'));
     }
     public function searchBlog($id)
     {
         $posts = Blog_post::whereRaw("find_in_set('$id',blog_tags)")->get();
         $tag = $id;
-        return view('frontend.blog',compact('posts','tag'));
+        return view('new_frontend.tag_blog',compact('posts','tag'));
     }
     public function postComment(Request $request)
     {
@@ -45,14 +45,14 @@ class BlogController extends Controller
             'email' => ['required', 'string', 'email', 'max:255',],
             'comment' => 'required',
          ]);
-         
+
          $postComment = new Blog_comment();
          $postComment->name = $request->name;
          $postComment->post_id = $request->id;
          $postComment->email = $request->email;
          $postComment->comment = $request->comment;
          $postComment->save();
-         
+
         Toastr::success('Comment posted successfully. Awating moderator approval.','Successful');
         return redirect()->back();
     }

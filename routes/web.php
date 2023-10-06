@@ -337,7 +337,7 @@ Route::group(['as'=>'user.','prefix'=>'user','namespace'=>'User','middleware'=>[
 Route::get('/example1', 'SslCommerzPaymentController@exampleEasyCheckout')->name('cash_out_page');
 Route::get('/example2', 'SslCommerzPaymentController@exampleHostedCheckout');
 
-Route::post('/pay', 'SslCommerzPaymentController@index')->name('ssl_pay');
+Route::post('/pay/{id}', 'SslCommerzPaymentController@index')->name('ssl_pay');
 Route::post('/guest_user_register_order/{id}', 'SslCommerzPaymentController@guest_user_register_order')->name('guest_user_register_order');
 Route::post('/bill_payment_pay/{id}', 'SslCommerzPaymentController@bill_payment_pay')->name('bill_payment_pay');
 Route::post('/pay-via-ajax', 'SslCommerzPaymentController@payViaAjax')->name('pay_with_ajax');

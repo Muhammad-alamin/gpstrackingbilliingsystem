@@ -50,8 +50,23 @@
                                    <span>Contact Us</span>
                                 </a>
                              <div class="dropdown-btn"></div></li>
+                             @if(\Illuminate\Support\Facades\Auth::check())
+                             @if(Auth::check() && Auth::user()->role==0)
+                               <div class="btn-group">
+                                <a href="{{ route('admin.adminDashboard') }}" class="dropdown-toggle nav-link">
+                                    <span>Dashboard</span>
+                                 </a>
+                               </div>
+                             @elseif(Auth::check() && Auth::user()->role==2)
+                               <div class="btn-group">
+                                <a href="{{ route('user.user_dashboard') }}" class="dropdown-toggle nav-link">
+                                    <span>Dashboard</span>
+                                 </a>
+                               </div>
+                             @endif
+                             @else
                              <li class="menu-item  menu-item-has-children dropdown nav-item">
-                                <a href="../shop.html" class="dropdown-toggle nav-link">
+                                <a href="javascript:void(0)" class="dropdown-toggle nav-link">
                                    <span>Login</span>
                                 </a>
                                 <ul class="dropdown-menu">
@@ -72,6 +87,7 @@
                                     </li>
                                 </ul>
                              <div class="dropdown-btn"><span class="fa fa-angle-down"></span></div></li>
+                             @endif
                          </ul>
                       </div>
                    </div>

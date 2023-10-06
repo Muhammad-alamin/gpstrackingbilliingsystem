@@ -326,8 +326,6 @@ class SslCommerzPaymentController extends Controller
     public function payViaAjax(Request $request)
     {
 
-
-
         # Here you have to receive all the order data to initate the payment.
         # Lets your oder trnsaction informations are saving in a table called "payments"
         # In payments table order uniq identity is "transaction_id","status" field contain status of the transaction, "amount" is the order amount to be paid and "currency" is for storing Site Currency which will be checked with paid currency.
@@ -407,6 +405,7 @@ class SslCommerzPaymentController extends Controller
 
 
 
+
     public function success(Request $request)
     {
 
@@ -421,7 +420,7 @@ class SslCommerzPaymentController extends Controller
             ->where('transaction_id', $tran_id)
             ->select('transaction_id', 'status', 'currency', 'amount','id','number_of_months','user_id')->first();
 
-            
+
 
 
         if ($order_detials->status == 'Pending') {
@@ -453,12 +452,12 @@ class SslCommerzPaymentController extends Controller
                         $order->payment_status = 'completed';
                         $order->update();
 
-                                                $curl = curl_init();
-        curl_setopt_array($curl, array( CURLOPT_RETURNTRANSFER => 1, CURLOPT_URL => 'http://sms.sslwireless.com/pushapi/dynamic/server.php?user=safetygps&pass=22p>7E36&sid=SafetyGPS&sms='.urlencode('
-Thank you for your order. We have received your order for. Our Technical team contact with you soon.
-Safety GPS Tracker').'&msisdn=88'.$user->phone.'&csmsid=123456789', CURLOPT_USERAGENT => 'Sample cURL Request' ));
-        $resp = curl_exec($curl);
-        curl_close($curl);
+                        $curl = curl_init();
+                        curl_setopt_array($curl, array( CURLOPT_RETURNTRANSFER => 1, CURLOPT_URL => 'http://sms.sslwireless.com/pushapi/dynamic/server.php?user=safetygps&pass=22p>7E36&sid=SafetyGPS&sms='.urlencode('
+                        Thank you for your order. We have received your order for. Our Technical team contact with you soon.
+                        Safety GPS Tracker').'&msisdn=88'.$user->phone.'&csmsid=123456789', CURLOPT_USERAGENT => 'Sample cURL Request' ));
+                        $resp = curl_exec($curl);
+                        curl_close($curl);
                     }
 
                     if($order_detials->number_of_months !== null){
@@ -631,11 +630,11 @@ Safety GPS Tracker').'&msisdn=88'.$user->phone.'&csmsid=123456789', CURLOPT_USER
 
 
                         $curl = curl_init();
-        curl_setopt_array($curl, array( CURLOPT_RETURNTRANSFER => 1, CURLOPT_URL => 'http://sms.sslwireless.com/pushapi/dynamic/server.php?user=safetygps&pass=22p>7E36&sid=SafetyGPS&sms='.urlencode('
-Thank you for your order. We have received your order for. Our Technical team contact with you soon.
-Safety GPS Tracker').'&msisdn=88'.$user->phone.'&csmsid=123456789', CURLOPT_USERAGENT => 'Sample cURL Request' ));
-        $resp = curl_exec($curl);
-        curl_close($curl);
+                        curl_setopt_array($curl, array( CURLOPT_RETURNTRANSFER => 1, CURLOPT_URL => 'http://sms.sslwireless.com/pushapi/dynamic/server.php?user=safetygps&pass=22p>7E36&sid=SafetyGPS&sms='.urlencode('
+                        Thank you for your order. We have received your order for. Our Technical team contact with you soon.
+                        Safety GPS Tracker').'&msisdn=88'.$user->phone.'&csmsid=123456789', CURLOPT_USERAGENT => 'Sample cURL Request' ));
+                        $resp = curl_exec($curl);
+                        curl_close($curl);
 
 
                     }

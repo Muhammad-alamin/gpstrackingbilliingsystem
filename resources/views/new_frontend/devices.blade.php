@@ -26,7 +26,7 @@
                              <div class="col-lg-12">
                                 <div class="breadcrumbs creote">
                                    <ul class="breadcrumb m-auto">
-                                      <li><a href="index.html">Home</a></li>
+                                      <li><a href="{{ url('/') }}">Home</a></li>
                                       <li class="active">Tracking Devices</li>
                                    </ul>
                                 </div>
@@ -68,7 +68,7 @@
                          <div class="row gutter_25px">
                             <div class="col-lg-4 col-md-4 col-ms-12">
                                <div class="theme_btn_all color_one">
-                                  <a href="javascript:void(0)" target="_blank" rel="nofollow" class="theme-btn one">
+                                  <a href="{{ route('about_us') }}" target="_blank" rel="nofollow" class="theme-btn one">
                                      Learn More </a>
                                </div>
                                 <!--===============spacing==============-->

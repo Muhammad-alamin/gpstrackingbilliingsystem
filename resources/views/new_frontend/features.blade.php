@@ -24,7 +24,7 @@
                          <div class="col-lg-12">
                             <div class="breadcrumbs creote">
                                <ul class="breadcrumb m-auto">
-                                  <li><a href="index.html">Home</a></li>
+                                  <li><a href="{{ url('/') }}">Home</a></li>
                                   <li class="active">Our Features</li>
                                </ul>
                             </div>
@@ -99,23 +99,23 @@
                                 <div class="tabs_all_box  tabs_all_box_start type_one">
                                     <div class="tab_over_all_box">
                                         <div class="tabs_header clearfix">
-                                            <ul class="showcase_tabs_btns nav-pills nav   clearfix">
+                                            <ul class="showcase_tabs_btns nav-pills nav clearfix">
                                                 <li class="nav-item">
                                                     <a class="s_tab_btn nav-link active" data-tab="#tabtabone">01.
                                                         Advanced Tracking Technology</a>
                                                 </li>
                                                 <li class="nav-item">
-                                                    <a class="s_tab_btn nav-link" data-tab="#tabtabtwo">02.
+                                                    <a class="s_tab_btn nav-link" data-tab="#tabtabone">02.
                                                         User-Friendly Interface</a>
                                                 </li>
                                                 <li class="nav-item">
-                                                    <a class="s_tab_btn nav-link" data-tab="#tabtabthree">03. Safety and Security</a>
+                                                    <a class="s_tab_btn nav-link" data-tab="#tabtabone">03. Safety and Security</a>
                                                 </li>
                                                 <li class="nav-item">
-                                                    <a class="s_tab_btn nav-link" data-tab="#tabtabtfour">04. Cost-Effective</a>
+                                                    <a class="s_tab_btn nav-link" data-tab="#tabtabone">04. Cost-Effective</a>
                                                 </li>
                                                 <li class="nav-item">
-                                                    <a class="s_tab_btn nav-link" data-tab="#tabtabfive">05.
+                                                    <a class="s_tab_btn nav-link" data-tab="#tabtabone">05.
                                                         Customized Solutions</a>
                                                 </li>
                                             </ul>
@@ -139,7 +139,7 @@
 
                                                             <p>We stay at the forefront of GPS tracking technology, continuously upgrading our systems to provide real-time, accurate, and comprehensive vehicle monitoring.</p>
 
-                                                            <a href="javascript:void(0)" target="_blank" rel="nofollow" class="rd_more">Read More <i class="icon-right-arrow"></i></a>
+                                                            <a href="{{ route('about_us') }}" target="_blank" rel="nofollow" class="rd_more">Read More <i class="icon-right-arrow"></i></a>
                                                         </div>
                                                     </div>
                                                 </div>

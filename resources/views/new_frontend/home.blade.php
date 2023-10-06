@@ -7,7 +7,6 @@
     <!--===============PAGE CONTENT==============-->
             <!--===============PAGE CONTENT==============-->
             <div id="content" class="site-content ">
-
                 <section class="slider style_four nav_position_one">
                     <div class="owl-carousel owl_nav_block owl_dots_none theme_carousel owl-theme"
                       data-options='{"loop": true, "margin": 0, "autoheight":true, "lazyload":true, "nav": true, "dots": true, "autoplay": true,  "smartSpeed": 1800, "responsive":{ "0" :{ "items": "1" }, "768" :{ "items" : "1" } , "1000":{ "items" : "1" }}}'>
@@ -16,10 +15,9 @@
                       <div class="slide-item-content">
                         <div class="slide-item content_left">
                           <!-- Video Layer -->
-                          <div class="video-layer" style="height: 550px">
-                            <video autoplay loop muted>
+                          <div class="video-layer" style="max-height: 550px; overflow: hidden;">
+                            <video autoplay loop muted style="width: 100%;">
                               <source src="{{asset('assets/frontend/images/techno/ban27082020techno.mp4')}}" type="video/mp4">
-
                             </video>
                           </div>
                           <div class="auto-container">
@@ -30,7 +28,6 @@
                     </div>
                   </section>
                 <!--===============spacing==============-->
-                 <div class="pd_bottom_70"></div>
                  <div class="pd_bottom_70"></div>
                  @if(count($feature) > 0)
                 <!--feature-->
@@ -137,7 +134,7 @@
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-12">
                                     <div class="theme_btn_all color_one">
-                                       <a href="javascript:void(0)" target="_blank" rel="nofollow" class="theme-btn one">Read More</a>
+                                       <a href="{{ route('price_list') }}" target="_blank" rel="nofollow" class="theme-btn one">Read More</a>
                                     </div>
                                  </div>
 
@@ -166,7 +163,7 @@
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-12">
                                     <div class="theme_btn_all color_one">
-                                       <a href="javascript:void(0)" target="_blank" rel="nofollow" class="theme-btn one">Read More</a>
+                                       <a href="{{ route('price_list') }}" target="_blank" rel="nofollow" class="theme-btn one">Read More</a>
                                     </div>
                                  </div>
 
@@ -330,7 +327,7 @@
                                               <li> Order from our 24/7 accessable sales team available at your service via our official <a href="https://www.facebook.com/TechnoTrackBD" style="color:#e5102a" target="_blank">facebook page</a></li>
                                               <li>Or call us at <a href="tel:01712212518" style="color:#e5102a">01712212518</a> whenever you need!</li>
                                            </ul>
-                                           <a href="javascript:void(0)" target="_blank" rel="nofollow" class="theme-btn two">Read More</a>
+                                           <a href="{{ route('price_list') }}" target="_blank" rel="nofollow" class="theme-btn two">Read More</a>
                                         </div>
                                      </div>
                                   </div>
@@ -357,7 +354,7 @@
                                                 Our technitian will help you with installing the app and guide you through how it works.
                                               </li>
                                            </ul>
-                                           <a href="javascript:void(0)" target="_blank" rel="nofollow" class="theme-btn two">
+                                           <a href="{{ route('price_list') }}" target="_blank" rel="nofollow" class="theme-btn two">
                                            Read More
                                            </a>
                                         </div>
@@ -392,7 +389,7 @@
                                                 <span class="rainbow-text">Congratulations!</span> We made it together. Now let's track the vehicle using our tracking <a href="http://176.9.100.216/authentication/create" style="color: #e5102a;" target="_blank">tools</a>
                                               </li>
                                            </ul>
-                                           <a href="javascript:void(0)" target="_blank" rel="nofollow" class="theme-btn two">
+                                           <a href="{{ route('price_list') }}" target="_blank" rel="nofollow" class="theme-btn two">
                                            Read More
                                            </a>
                                         </div>
@@ -700,6 +697,40 @@
                     </div>
                 </section>
                 <!-- Telecom Partner End -->
+                <!--===============spacing==============-->
+                <div class="pd_bottom_120"></div>
+                <!--===============spacing==============-->
+                <section class="tabs_all_box tabs_all_box_start type_two">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="title_all_box style_one text-center dark_color">
+                               <div class="title_sections">
+                                  <h2>We cover cities nationwide</h2>
+                                  <p>
+                                    Catering to diverse urban landscapes, our GPS tracking services span across cities nationwide, providing you with comprehensive coverage. Whether your assets are in bustling metropolitan areas or quiet towns, we've got you covered, ensuring you can monitor and manage them effectively.
+                                  </p>
+                               </div>
+                            </div>
+                         </div>
+                     </div>
+                   <div class="tab_over_all_box">
+                      <div class="s_tab_wrapper">
+                         <div class="s_tabs_content">
+                            <div class="s_tab fade active-tab show" id="twotabtabone">
+                               <div class="tab_content one">
+                                  <div class="row">
+                                     <div class="col-xl-12 col-lg-12 col-md-12 col-sm-6 col-xs-6 mb-5 mb-lg-0 mb-xl-0">
+                                        <div class="image_boxes style_three">
+                                            <img src="{{ asset('assets/new_frontend/assets/images/homepageimage.webp') }}" class="background_image" alt="image">
+                                         </div>
+                                     </div>
+                                  </div>
+                               </div>
+                            </div>
+                         </div>
+                      </div>
+                   </div>
+                </section>
 
                 <!--===============spacing==============-->
                 <div class="pd_bottom_70"></div>

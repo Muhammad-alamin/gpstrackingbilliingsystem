@@ -25,7 +25,7 @@
                      <div class="col-lg-12">
                         <div class="breadcrumbs creote">
                            <ul class="breadcrumb m-auto">
-                              <li><a href="index.html">Home</a> </li>
+                              <li><a href="{{ url('/') }}">Home</a> </li>
                               <li class="active">About Us</li>
                            </ul>
                         </div>
@@ -130,15 +130,14 @@
                       <div class="col-lg-8">
                          <div class="title_all_box style_one">
                             <div class="title_sections">
-                               <h2 class="title">Focus on your Business</h2>
-                               <p>When you work with HR Solutions, you get the best. We provide adaptable solutions
-                                  that allow you to be a part of the entire process</p>
+                               <h2 class="title">Vehicles We Track</h2>
+                               <p>Discover the wide array of vehicles we monitor, including commercial fleets and personal vehicles, all designed to provide real-time insights for enhanced safety and security.</p>
                             </div>
                          </div>
                       </div>
                       <div class="col-lg-4">
                          <div class="theme_btn_all color_one text-md-end">
-                            <a href="#" target="_blank" rel="nofollow" class="theme-btn one">View All Services</a>
+                            <a href="{{ route('price_list') }}" target="_blank" rel="nofollow" class="theme-btn one">View All Packages</a>
                             <!--===============spacing==============-->
                             <div class="pd_bottom_30"></div>
                             <!--===============spacing==============-->
@@ -194,7 +193,7 @@
                                         <img width="700" height="500" src="{{ asset('assets/new_frontend/assets/images/excahavtor.webp') }}" class="attachment-creote-service-image size-creote-service-image" alt="img">
                                      </div>
                                      <div class="content">
-                                        <h2 class="title_service"><a href="service.html" rel="bookmark">Excavators</a></h2>
+                                        <h2 class="title_service"><a href="{{ route('price_list') }}" rel="bookmark">Excavators</a></h2>
                                      </div>
                                   </div>
                                </div>
@@ -205,7 +204,7 @@
                                         <img width="500" height="500" src="{{ asset('assets/new_frontend/assets/images/aboutbus.webp') }}" class="attachment-creote-service-image size-creote-service-image" alt="img">
                                      </div>
                                      <div class="content">
-                                        <h2 class="title_service"><a href="service.html" rel="bookmark">Buses</a></h2>
+                                        <h2 class="title_service"><a href="{{ route('price_list') }}" rel="bookmark">Buses</a></h2>
                                      </div>
                                   </div>
                                </div>
@@ -216,7 +215,7 @@
                                         <img width="500" height="500" src="{{ asset('assets/new_frontend/assets/images/pickup.webp') }}" class="attachment-creote-service-image size-creote-service-image" alt="img">
                                      </div>
                                      <div class="content">
-                                        <h2 class="title_service"><a href="service.html" rel="bookmark">Trucks</a></h2>
+                                        <h2 class="title_service"><a href="{{ route('price_list') }}" rel="bookmark">Trucks</a></h2>
                                      </div>
                                   </div>
                                </div>
@@ -227,7 +226,7 @@
                                         <img width="500" height="500" src="{{ asset('assets/new_frontend/assets/images/r15.webp') }}" class="attachment-creote-service-image size-creote-service-image" alt="img">
                                      </div>
                                      <div class="content">
-                                        <h2 class="title_service"><a href="service.html" rel="bookmark">Motorcycles</a></h2>
+                                        <h2 class="title_service"><a href="{{ route('price_list') }}" rel="bookmark">Motorcycles</a></h2>
                                      </div>
                                   </div>
                                </div>
@@ -239,7 +238,7 @@
                                         <img loading="lazy" width="500" height="500" src="{{ asset('assets/new_frontend/assets/images/cng.webp') }}" class="attachment-creote-service-image size-creote-service-image" alt="img">
                                      </div>
                                      <div class="content">
-                                        <h2 class="title_service"><a href="service.html" rel="bookmark">CNG</a></h2>
+                                        <h2 class="title_service"><a href="{{ route('price_list') }}" rel="bookmark">CNG</a></h2>
                                      </div>
                                   </div>
                                </div>
@@ -250,7 +249,7 @@
                                         <img width="500" height="500" src="{{ asset('assets/new_frontend/assets/images/aboutcar.webp') }}" class="attachment-creote-service-image size-creote-service-image" alt="img">
                                      </div>
                                      <div class="content">
-                                        <h2 class="title_service"><a href="service.html" rel="bookmark">Cars</a></h2>
+                                        <h2 class="title_service"><a href="{{ route('price_list') }}" rel="bookmark">Cars</a></h2>
                                      </div>
                                   </div>
                                </div>
@@ -369,7 +368,7 @@
                                      <p>Join us on a remarkable journey through innovation, where we've transformed the GPS tracking landscape. Our trailblazing approach has brought unparalleled precision and security to countless vehicles and assets. With an unwavering focus on customer satisfaction and cutting-edge technology, we're shaping the future of GPS tracking. At Techno Track, our journey is your journey, as we navigate tomorrow together.</p>
                                   </div>
                                   <div class="theme_btn">
-                                     <a href="javascript:void(0)" class="theme-btn one">Read more</a>
+                                     <a href="{{ route('about_us') }}" class="theme-btn one">Read more</a>
                                   </div>
                                </div>
                             </div>

@@ -29,7 +29,6 @@
             </div>
           @endif
           @else
-
           <div class="btn-group dropdown">
             <button type="button" class="btn btn-info dropdown-toggle" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Login</button>
             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
